@@ -672,7 +672,7 @@ func getDirectoryLogicalSizeWithExclude(path string, excludePath string) (int64,
 			if os.IsPermission(err) {
 				return filepath.SkipDir
 			}
-			return nil
+			return err
 		}
 		// Skip excluded path
 		if excludePath != "" && p == excludePath {
@@ -683,7 +683,7 @@ func getDirectoryLogicalSizeWithExclude(path string, excludePath string) (int64,
 		}
 		info, err := d.Info()
 		if err != nil {
-			return nil
+			return err
 		}
 		total += getActualFileSize(p, info)
 		return nil
